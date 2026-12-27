@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}QR Code Generator | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Create your own QR code</h1>
+  <p>Turn text, links, and useful information into a customized QR code.</p>
+</section>
+
+<div class="workspace">
+  <section class="panel form-panel">
+    <h2>⚙ Enter Your Data</h2>
+    <form method="POST" action="{{ url_for('index') }}" id="qrForm">
+      <label for="data">Text or website URL</label>
+      <textarea id="data" name="data" rows="3" placeholder="https://www.example.com" required>{{ request.form.get('data', '') }}</textarea>
+
+      <h2 class="section-heading">🎨 Customize Your QR Code</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="fill_color">Foreground color</label>
+          <input type="color" id="fill_color" name="fill_color" value="{{ request.form.get('fill_color', '#123fbd') }}">
+        </div>
+        <div class="field">
+          <label for="back_color">Background color</label>
+          <input type="color" id="back_color" name="back_color" value="{{ request.form.get('back_color', '#ffffff') }}">
+        </div>
+        <div class="field">
+          <label for="size">Image size</label>
+          <select id="size" name="size">
+            <option value="300">300 × 300</option>
+            <option value="400">400 × 400</option>
+            <option value="500">500 × 500</option>
+            <option value="600">600 × 600</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="error_level">Error correction</label>
+          <select id="error_level" name="error_level">
+            <option value="L">Low</option>
+            <option value="M" selected>Medium</option>
+            <option value="Q">Quartile</option>
+            <option value="H">High</option>
+          </select>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" name="border" checked> Add standard QR border</label>
+      <button class="primary-btn" type="submit">▦ Generate QR Code</button>
+    </form>
+  </section>
+
+  <section class="panel result-panel">
+    {% if qr_image %}
+      <div class="success-heading">✓ Your QR Code is Ready!</div>
+      <div class="qr-preview">
+        <img src="{{ url_for('static', filename='generated_qr/' + qr_image) }}" alt="Generated QR code">
+      </div>
+      <div class="actions">
+        <a class="download-btn" href="{{ url_for('download', filename=qr_image) }}">⬇ Download PNG</a>
+        <a class="secondary-btn" href="{{ url_for('index') }}">↻ Generate New</a>
+      </div>
+      <p class="tip">Scan this QR code with your phone to read its content.</p>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <h2>Your QR code will appear here</h2>
+        <p>Enter text or a URL, customize the design, and click Generate QR Code.</p>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About | QR Code Generator{% endblock %}
+{% block content %}
+<section class="panel about-panel">
+  <h1>About this project</h1>
+  <p>Custom QR Code Generator is a Python Flask application that converts text and URLs into QR code images.</p>
+  <h2>Features</h2>
+  <ul>
+    <li>Generate QR codes from text and website URLs.</li>
+    <li>Choose foreground and background colors.</li>
+    <li>Select image size and error-correction level.</li>
+    <li>Download the generated QR code as a PNG image.</li>
+  </ul>
+  <p><strong>Technologies:</strong> Python, Flask, qrcode, Pillow, HTML, CSS, and JavaScript.</p>
+  <a class="primary-link" href="{{ url_for('index') }}">Start generating</a>
+</section>
+{% endblock %}
